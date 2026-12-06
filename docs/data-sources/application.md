@@ -24,6 +24,7 @@ Defines a web application served by the server.
 - `auto_update_frequency` (Number) Frequency to check for application updates
 - `description` (String) A short description of the web application
 - `enabled` (Boolean) Whether the application is enabled and should be served by the server
+- `oauth_client_id` (String) The OAuth client identifier that this application uses to start the authorization flow. Only required when the domain is served by an external identity provider, in which case it must match a client registered with that provider.
 - `resource_url` (String) Override the URL to download application updates from.
 - `unpack_directory` (String) The local path to unpack the application bundle to. If left empty, the application will be unpacked to /tmp.
 - `url_prefix` (Set of String) The URL prefixes to serve the application on. For example, if set to "/admin", the application will be accessible at http://server/admin.

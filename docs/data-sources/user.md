@@ -29,6 +29,7 @@ Defines a user or group account for authentication and email access. Reads the U
 - `domain_id` (String) Identifier for the domain this account belongs to. This is used to determine the email address of the account, which is formed as name@domain.
 - `email_address` (String) Email address for the user account, formed as name@domain.
 - `encryption_at_rest` (Attributes) Encryption-at-rest settings for the account (see [below for nested schema](#nestedatt--encryption_at_rest))
+- `external_id` (String) Identifier assigned by an external provisioning client such as a SCIM identity provider Requires an Enterprise license.
 - `locale` (String) Preferred locale for the account
 - `member_group_ids` (Set of String) List of groups that this account is a member of
 - `member_tenant_id` (String) Identifier for the tenant this account belongs to

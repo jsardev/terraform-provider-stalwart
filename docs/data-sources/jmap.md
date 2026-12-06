@@ -43,7 +43,7 @@ Configures JMAP protocol limits for requests, uploads, and push notifications. T
 - `set_max_objects` (Number) Establishes the maximum number of objects that can be modified in a single method call
 - `snippet_max_results` (Number) Maximum number of search snippets to return in a single request
 - `upload_quota` (Number) Defines the total size of files that a user can upload within a certain period
-- `upload_ttl` (Number) Specifies the Time-To-Live (TTL) for each uploaded file, after which the file is deleted from temporary storage
+- `upload_ttl` (Number) Specifies the Time-To-Live (TTL) for each uploaded file, after which the file is deleted from temporary storage. Set a long duration to effectively keep uploads until they are referenced
 - `web_push_contact` (String) Optional contact URI (a mailto: or https: address) included as the sub claim of VAPID tokens so that push services can reach the server operator. Leave empty to omit the claim.
 - `web_push_key` (Attributes) ECDSA P-256 private key (PKCS#8 PEM) used to sign VAPID (RFC 8292) authentication tokens for Web Push. (see [below for nested schema](#nestedatt--web_push_key))
 - `websocket_heartbeat` (Number) Time to wait before sending a new heartbeat to the WebSocket client

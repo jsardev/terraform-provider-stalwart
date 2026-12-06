@@ -35,6 +35,7 @@ resource "stalwart_user" "alice" {
 - `credentials` (Attributes List) List of credential objects representing authentication methods for the account (see [below for nested schema](#nestedatt--credentials))
 - `description` (String) Description of the account
 - `encryption_at_rest` (Attributes) Encryption-at-rest settings for the account (see [below for nested schema](#nestedatt--encryption_at_rest))
+- `external_id` (String) Identifier assigned by an external provisioning client such as a SCIM identity provider Requires an Enterprise license.
 - `locale` (String) Preferred locale for the account
 - `member_group_ids` (Set of String) List of groups that this account is a member of
 - `member_tenant_id` (String) Identifier for the tenant this account belongs to

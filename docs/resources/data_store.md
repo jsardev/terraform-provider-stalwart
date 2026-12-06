@@ -40,7 +40,8 @@ resource "stalwart_data_store" "postgres" {
 - `auth_secret` (Attributes) Password to connect to the store (see [below for nested schema](#nestedatt--auth_secret))
 - `auth_username` (String) Username to connect to the store
 - `blob_size` (Number) Minimum size of a blob to store in the blob store, smaller blobs are stored in the metadata store
-- `buffer_size` (Number) Size of the write buffer in bytes, used to batch writes to the store
+- `buffer_size` (Number) Total amount of memory shared by the write buffers (memtables) of every column family. Higher values batch more writes in memory before they are flushed to disk
+- `cache_size` (Number) Total amount of memory shared by the block caches of every column family, used to cache data blocks, indexes and bloom filters read from disk
 - `cluster_file` (String) Path to the cluster file for the FoundationDB cluster
 - `database` (String) Name of the database
 - `datacenter_id` (String) Data center ID (optional)

@@ -25,6 +25,7 @@ Defines a web application served by the server.
 
 - `auto_update_frequency` (Number) Frequency to check for application updates
 - `enabled` (Boolean) Whether the application is enabled and should be served by the server
+- `oauth_client_id` (String) The OAuth client identifier that this application uses to start the authorization flow. Only required when the domain is served by an external identity provider, in which case it must match a client registered with that provider.
 - `unpack_directory` (String) The local path to unpack the application bundle to. If left empty, the application will be unpacked to /tmp.
 
 ### Read-Only

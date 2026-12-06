@@ -22,6 +22,7 @@ Configures address book and contact storage settings. This singleton object alwa
 - `max_address_books` (Number) The default maximum number of address books a user can create
 - `max_contacts` (Number) The default maximum number of contact cards a user can create
 - `max_v_card_size` (Number) Specifies the maximum size of a vCard file that can be uploaded to the server
+- `v_card_version` (String) vCard version used when serializing contact cards for clients that do not request a specific version
 
 ### Read-Only
 

@@ -39,6 +39,7 @@ resource "stalwart_domain" "example" {
 
 - `aliases` (Set of String) List of additional domain names that are aliases of this domain
 - `allow_relaying` (Boolean) Whether to allow relaying for non-local recipients, useful in split delivery scenarios
+- `allow_scim_provisioning` (Boolean) Whether external SCIM clients may provision accounts in this domain. When enabled, SCIM becomes authoritative for accounts in this domain and just-in-time directory provisioning no longer modifies them Requires an Enterprise license.
 - `catch_all_address` (String) Catch-all email address that receives messages addressed to unknown local recipients
 - `certificate_management` (Attributes) Whether TLS certificates for this domain are managed manually or automatically by an ACME provider (see [below for nested schema](#nestedatt--certificate_management))
 - `description` (String) Description of the domain
