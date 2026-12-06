@@ -10,7 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/tahacodes/terraform-provider-stalwart/internal/client"
+	"github.com/jsardev/terraform-provider-stalwart/internal/client"
 )
 
 type dataSourceDescriptor struct {

@@ -1,4 +1,4 @@
-module github.com/tahacodes/terraform-provider-stalwart
+module github.com/jsardev/terraform-provider-stalwart
 
 go 1.26.6
 

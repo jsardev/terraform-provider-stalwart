@@ -51,7 +51,7 @@ Two mechanisms keep secret values out of the Terraform state file:
 terraform {
   required_providers {
     stalwart = {
-      source  = "tahacodes/stalwart"
+      source  = "jsardev/stalwart"
       version = "~> 0.1"
     }
   }

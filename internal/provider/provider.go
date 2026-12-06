@@ -11,7 +11,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/tahacodes/terraform-provider-stalwart/internal/client"
+	"github.com/jsardev/terraform-provider-stalwart/internal/client"
 )
 
 var _ provider.Provider = (*stalwartProvider)(nil)

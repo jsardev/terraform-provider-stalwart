@@ -7,7 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 
-	"github.com/tahacodes/terraform-provider-stalwart/internal/provider"
+	"github.com/jsardev/terraform-provider-stalwart/internal/provider"
 )
 
 var version = "dev"
@@ -19,7 +19,7 @@ func main() {
 	flag.Parse()
 
 	opts := providerserver.ServeOpts{
-		Address: "registry.terraform.io/tahacodes/stalwart",
+		Address: "registry.opentofu.org/jsardev/stalwart",
 		Debug:   debug,
 	}
 
