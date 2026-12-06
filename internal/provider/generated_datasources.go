@@ -183,6 +183,10 @@ var generatedDataSources = []dataSourceDescriptor{
 					MarkdownDescription: "Specifies the maximum size of a vCard file that can be uploaded to the server",
 					Computed:            true,
 				},
+				"v_card_version": schema.StringAttribute{
+					MarkdownDescription: "vCard version used when serializing contact cards for clients that do not request a specific version",
+					Computed:            true,
+				},
 			},
 		},
 	},
@@ -607,6 +611,10 @@ var generatedDataSources = []dataSourceDescriptor{
 				},
 				"enabled": schema.BoolAttribute{
 					MarkdownDescription: "Whether the application is enabled and should be served by the server",
+					Computed:            true,
+				},
+				"oauth_client_id": schema.StringAttribute{
+					MarkdownDescription: "The OAuth client identifier that this application uses to start the authorization flow. Only required when the domain is served by an external identity provider, in which case it must match a client registered with that provider.",
 					Computed:            true,
 				},
 				"resource_url": schema.StringAttribute{
@@ -2046,7 +2054,7 @@ var generatedDataSources = []dataSourceDescriptor{
 					Computed:            true,
 				},
 				"http_rsvp_template": schema.StringAttribute{
-					MarkdownDescription: "Specifies the HTML template used for rendering HTTP RSVP confirmations. Requires an Enterprise license.",
+					MarkdownDescription: "Replaces the built-in HTTP RSVP page. The document is served verbatim and is responsible for calling the /api/calendar/rsvp endpoint itself. Requires an Enterprise license.",
 					Computed:            true,
 				},
 				"http_rsvp_url": schema.StringAttribute{
@@ -2670,7 +2678,11 @@ var generatedDataSources = []dataSourceDescriptor{
 					Computed:            true,
 				},
 				"buffer_size": schema.Int64Attribute{
-					MarkdownDescription: "Size of the write buffer in bytes, used to batch writes to the store",
+					MarkdownDescription: "Total amount of memory shared by the write buffers (memtables) of every column family. Higher values batch more writes in memory before they are flushed to disk",
+					Computed:            true,
+				},
+				"cache_size": schema.Int64Attribute{
+					MarkdownDescription: "Total amount of memory shared by the block caches of every column family, used to cache data blocks, indexes and bloom filters read from disk",
 					Computed:            true,
 				},
 				"cluster_file": schema.StringAttribute{
@@ -8788,6 +8800,79 @@ var generatedDataSources = []dataSourceDescriptor{
 		},
 	},
 	{
+		Name:     "dns_server_power_dns",
+		JMAPType: "x:DnsServer",
+		Variant:  "PowerDns",
+		Schema: schema.Schema{
+			MarkdownDescription: "Defines a DNS server for automatic record management. Reads the PowerDNS Authoritative variant.",
+			Attributes: map[string]schema.Attribute{
+				"id": schema.StringAttribute{
+					MarkdownDescription: "Identifier of the object.",
+					Required:            true,
+				},
+				"api_key": schema.SingleNestedAttribute{
+					MarkdownDescription: "PowerDNS API key",
+					Computed:            true,
+					Attributes: map[string]schema.Attribute{
+						"type": schema.StringAttribute{
+							MarkdownDescription: "Variant discriminator.",
+							Computed:            true,
+						},
+						"file_path": schema.StringAttribute{
+							MarkdownDescription: "File path to read the secret from",
+							Computed:            true,
+						},
+						"secret": schema.StringAttribute{
+							MarkdownDescription: "Password or secret value",
+							Computed:            true,
+							Sensitive:           true,
+						},
+						"variable_name": schema.StringAttribute{
+							MarkdownDescription: "Environment variable name to read the secret from",
+							Computed:            true,
+						},
+					},
+				},
+				"description": schema.StringAttribute{
+					MarkdownDescription: "Short description of this DNS server",
+					Computed:            true,
+				},
+				"endpoint": schema.StringAttribute{
+					MarkdownDescription: "Base URL of the PowerDNS HTTP API (defaults to http://localhost:8081)",
+					Computed:            true,
+				},
+				"member_tenant_id": schema.StringAttribute{
+					MarkdownDescription: "Identifier for the tenant this DNS server belongs to",
+					Computed:            true,
+				},
+				"polling_interval": schema.Int64Attribute{
+					MarkdownDescription: "How often to check for DNS records to propagate",
+					Computed:            true,
+				},
+				"propagation_delay": schema.Int64Attribute{
+					MarkdownDescription: "Initial delay before first propagation check (useful for slow providers)",
+					Computed:            true,
+				},
+				"propagation_timeout": schema.Int64Attribute{
+					MarkdownDescription: "How long to wait for DNS records to propagate",
+					Computed:            true,
+				},
+				"server_id": schema.StringAttribute{
+					MarkdownDescription: "PowerDNS server ID used in API paths (defaults to localhost)",
+					Computed:            true,
+				},
+				"timeout": schema.Int64Attribute{
+					MarkdownDescription: "Request timeout for the DNS server",
+					Computed:            true,
+				},
+				"ttl": schema.Int64Attribute{
+					MarkdownDescription: "The TTL for new DNS record",
+					Computed:            true,
+				},
+			},
+		},
+	},
+	{
 		Name:     "dns_server_route53",
 		JMAPType: "x:DnsServer",
 		Variant:  "Route53",
@@ -9802,6 +9887,10 @@ var generatedDataSources = []dataSourceDescriptor{
 					MarkdownDescription: "Whether to allow relaying for non-local recipients, useful in split delivery scenarios",
 					Computed:            true,
 				},
+				"allow_scim_provisioning": schema.BoolAttribute{
+					MarkdownDescription: "Whether external SCIM clients may provision accounts in this domain. When enabled, SCIM becomes authoritative for accounts in this domain and just-in-time directory provisioning no longer modifies them Requires an Enterprise license.",
+					Computed:            true,
+				},
 				"catch_all_address": schema.StringAttribute{
 					MarkdownDescription: "Catch-all email address that receives messages addressed to unknown local recipients",
 					Computed:            true,
@@ -10305,6 +10394,10 @@ var generatedDataSources = []dataSourceDescriptor{
 				},
 				"email_address": schema.StringAttribute{
 					MarkdownDescription: "Email address of the group, formed as name@domain.",
+					Computed:            true,
+				},
+				"external_id": schema.StringAttribute{
+					MarkdownDescription: "Identifier assigned by an external provisioning client such as a SCIM identity provider Requires an Enterprise license.",
 					Computed:            true,
 				},
 				"locale": schema.StringAttribute{
@@ -11055,7 +11148,7 @@ var generatedDataSources = []dataSourceDescriptor{
 					Computed:            true,
 				},
 				"upload_ttl": schema.Int64Attribute{
-					MarkdownDescription: "Specifies the Time-To-Live (TTL) for each uploaded file, after which the file is deleted from temporary storage",
+					MarkdownDescription: "Specifies the Time-To-Live (TTL) for each uploaded file, after which the file is deleted from temporary storage. Set a long duration to effectively keep uploads until they are referenced",
 					Computed:            true,
 				},
 				"web_push_contact": schema.StringAttribute{
@@ -14499,6 +14592,10 @@ var generatedDataSources = []dataSourceDescriptor{
 					MarkdownDescription: "Whether reports should be forwarded to their final recipient after analysis",
 					Computed:            true,
 				},
+				"inbound_report_max_size": schema.Int64Attribute{
+					MarkdownDescription: "Maximum size of inbound reports to be intercepted and analyzed, in bytes. Reports larger than this size will be ignored",
+					Computed:            true,
+				},
 				"outbound_report_domain": schema.StringAttribute{
 					MarkdownDescription: "The default domain name used for DSNs and other reports. If left empty, the default domain will be used.",
 					Computed:            true,
@@ -15453,6 +15550,32 @@ var generatedDataSources = []dataSourceDescriptor{
 					MarkdownDescription: "List of capabilities to disable in the user interpreter",
 					Computed:            true,
 					ElementType:         types.StringType,
+				},
+				"dkim_sign_domain": schema.SingleNestedAttribute{
+					MarkdownDescription: "Which domain's DKIM signatures to use when signing messages generated by a user's Sieve script, such as vacation auto-replies",
+					Computed:            true,
+					Attributes: map[string]schema.Attribute{
+						"else": schema.StringAttribute{
+							MarkdownDescription: "Else condition",
+							Computed:            true,
+						},
+						"match": schema.ListNestedAttribute{
+							MarkdownDescription: "List of conditions and their corresponding results",
+							Computed:            true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"if": schema.StringAttribute{
+										MarkdownDescription: "If condition",
+										Computed:            true,
+									},
+									"then": schema.StringAttribute{
+										MarkdownDescription: "Then clause",
+										Computed:            true,
+									},
+								},
+							},
+						},
+					},
 				},
 				"max_cpu_cycles": schema.Int64Attribute{
 					MarkdownDescription: "Maximum number CPU cycles a script can use",
@@ -19195,6 +19318,10 @@ var generatedDataSources = []dataSourceDescriptor{
 							Computed:            true,
 						},
 					},
+				},
+				"external_id": schema.StringAttribute{
+					MarkdownDescription: "Identifier assigned by an external provisioning client such as a SCIM identity provider Requires an Enterprise license.",
+					Computed:            true,
 				},
 				"locale": schema.StringAttribute{
 					MarkdownDescription: "Preferred locale for the account",

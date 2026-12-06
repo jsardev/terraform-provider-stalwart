@@ -1,11 +1,14 @@
 OWNER ?=
-STALWART_VERSION ?= v0.16.17
+STALWART_VERSION ?= v0.16.27
 BINARY := terraform-provider-stalwart
 
 default: build
 
 build:
 	go build -v ./...
+
+compile:
+	go build -o $(BINARY) .
 
 install:
 	go install -v ./...
@@ -46,4 +49,4 @@ rename:
 	go mod tidy
 	@echo "module path now targets $(OWNER)"
 
-.PHONY: build install test acceptance-server testacc lint fmt generate docs schema rename
+.PHONY: build compile install test acceptance-server testacc lint fmt generate docs schema rename
