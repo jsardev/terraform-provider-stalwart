@@ -21,10 +21,12 @@ Defines an ACME provider for automatic TLS certificate management.
 
 ### Optional
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `challenge_type` (String) The ACME challenge type used to validate domain ownership
 - `directory` (String) The URL of the ACME directory endpoint
 - `eab_hmac_key` (String, Sensitive) The External Account Binding (EAB) HMAC key
-- `eab_hmac_key_wo` (String, Sensitive) Write-only variant of `eab_hmac_key`. The value is sent to the server but never stored in state. Set `eab_hmac_key_wo_version` and change it to roll the secret. Requires Terraform 1.11 or later.
+- `eab_hmac_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `eab_hmac_key`. The value is sent to the server but never stored in state. Set `eab_hmac_key_wo_version` and change it to roll the secret. Requires Terraform 1.11 or later.
 - `eab_hmac_key_wo_version` (Number) Version counter for `eab_hmac_key_wo`. Change this value to send the current `eab_hmac_key_wo` value to the server again.
 - `eab_key_id` (String) The External Account Binding (EAB) key ID
 - `max_retries` (Number) Maximum number of retry attempts for failed challenges

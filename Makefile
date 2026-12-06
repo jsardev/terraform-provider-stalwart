@@ -33,7 +33,7 @@ generate:
 	go run ./tools/generator schema/$(STALWART_VERSION).json internal/provider/generated.go internal/provider/generated_datasources.go
 
 docs:
-	go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs generate --provider-name stalwart
+	go run github.com/hashicorp/terraform-plugin-docs/cmd/tfplugindocs generate --provider-name stalwart --tf-version 1.17.3
 
 schema:
 	@test -n "$(STALWART_URL)" || (echo "STALWART_URL is required"; exit 1)
